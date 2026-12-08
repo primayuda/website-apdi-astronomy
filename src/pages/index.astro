@@ -13,7 +13,6 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { ArrowUpCircle, GraduationCap } from "lucide-react";
 
 import ToTopButton from "@/components/ToTopButton.jsx";
-import Upcoming from "@/components/Upcoming.astro";
 import { submitWeb3Form } from "@/lib/web3forms";
 
 let success = false;
@@ -82,7 +81,6 @@ if (Astro.request.method === "POST") {
     </div>
   </div>
 </section>
-<Upcoming />
 <Stats />
 <Brands />
   <section
@@ -95,7 +93,6 @@ if (Astro.request.method === "POST") {
       <h2 class="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl">
         Percepatan Transformasi Digital
       </h2>
-      <img src="/images/JokowiAPDI.png" class="rounded-xl shadow-xl shadow-indigo-500/50" alt="President Jokowi" />
       <p
         class="max-w-[85%] leading-normal text-muted-foreground sm:text-xl sm:leading-7 balance-text"
       >
