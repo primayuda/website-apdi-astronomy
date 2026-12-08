@@ -1,93 +1,101 @@
-# Website Asosasi Pemimpin Digital Indonesia
+# Website Asosiasi Pemimpin Digital Indonesia (APDI)
 
-An open source website built using the latest features in Astro v4 with shadcn/ui using template from [@miickasmt](https://twitter.com/miickasmt) .
+Official website of the Asosiasi Pemimpin Digital Indonesia (APDI), live at [pemimpindigital.id](https://www.pemimpindigital.id).
+
+Built with [Astro](https://astro.build) and [shadcn/ui](https://ui.shadcn.com), based on the [astro-nomy](https://github.com/mickasmt/astro-nomy) template by [@miickasmt](https://twitter.com/miickasmt).
 
 ![blog](public/og.png)
 
-## About this project
+## Tech Stack
 
-This project as an experiment to see how a modern app (with features like authentication, subscriptions, API routes, Markdown, Content Collections ...etc) would work in Astro v4 and shadcn/ui.
+- [Astro](https://astro.build) v7 with server-side rendering (`output: "server"`)
+- [Tailwind CSS](https://tailwindcss.com) v4 via the `@tailwindcss/vite` plugin
+- [React](https://react.dev) 19 for interactive components, [Alpine.js](https://alpinejs.dev) for lightweight interactions
+- UI components built on [shadcn/ui](https://ui.shadcn.com) and [Radix UI](https://www.radix-ui.com)
+- Blog, docs, guides and member profiles using **MDX / Markdown** and **Content Collections**
+- Contact and newsletter forms via [Web3Forms](https://web3forms.com) and [Resend](https://resend.com)
+- Deployed on [Vercel](https://vercel.com) using `@astrojs/vercel`
+
+## Features
+
+- Dark mode and view transitions
+- Blog with categories, RSS feed (`/rss.xml`) and sitemap
+- Member directory with individual member pages
+- Docs and guides sections
+- Responsive layout with a mobile navigation sheet
 
 ## Project Structure
 
 ```
-├── public/
-│   └── fonts/
+├── public/            # Static assets (images, logos, fonts, favicon, OG images)
 ├── src/
-│   ├── components/
-│   ├── config/
-│   ├── content/
+│   ├── components/    # Astro and React components
+│   ├── config/        # Site, navigation, marketing and docs configuration
+│   ├── content/       # Content collections
+│   │   ├── blog/
+│   │   ├── docs/
+│   │   ├── guides/
+│   │   └── members/
 │   ├── hooks/
 │   ├── icons/
 │   ├── layouts/
-│   ├── lib/
-│   ├── pages/
+│   ├── lib/           # Helpers (Resend, Web3Forms, utilities)
+│   ├── pages/         # File-based routes
 │   ├── styles/
 │   └── types/
 ├── astro.config.mjs
-├── README.md
+├── vercel.json        # Redirects website-apdi.vercel.app to the main domain
 ├── package.json
-├── tailwind.config.cjs
 └── tsconfig.json
 ```
 
-## Features
-
-- Config files
-- Views Transitions
-- Routing and Layouts
-- React components & hooks
-- UI Components built using **shadcn/ui**
-- Documentation and blog using **MDX** and **Content Collections**
-- Styled using **Tailwind CSS**
-- Validations using **Zod**
-- Written in **TypeScript**
-- 100/100 Lighthouse performance
-- Minimal styling (make it your own!)
-
-_Not implemented yet :_
-
-- RSS Feed support
-- Sitemap support
-- Data Fetching
-- SEO component
-- API Routes and Middlewares
-- Authentication using **Auth.js**
-- ORM using **Prisma**
-- Database on **PlanetScale**
-- Subscriptions using **Stripe**
-
-## Roadmap
-
-- [x] ~Dark mode~
-- [x] ~Add Markdown & MDX support~
-- [x] ~Sheet mobile nav~
-- [ ] Dropdown mobile nav
-- [ ] Build **auth pages**
-- [ ] Build **dashboard pages**
-- [ ] Add search support for blog
-- [ ] Add OG image for blog and others
-- [ ] Add SEO component & metadata
-- [ ] Subscriptions using Stripe
-
 ## Running Locally
 
-1. Install dependencies using pnpm:
+Requirements: **Node.js 22.23.4 or newer** (required by Astro 7) and npm.
+
+1. Install dependencies:
 
 ```sh
 npm install
 ```
 
-2. Start the development server:
+2. Copy the example environment file and fill in the values:
+
+```sh
+cp .env.example .env
+```
+
+| Variable               | Description                                              |
+| ---------------------- | -------------------------------------------------------- |
+| `WEB3FORMS_ACCESS_KEY` | Access key from [Web3Forms](https://web3forms.com)       |
+| `RESEND_API`           | [Resend](https://resend.com) API key (for email sending) |
+
+3. Start the development server at `http://localhost:4321`:
 
 ```sh
 npm run dev
 ```
 
+## Scripts
+
+| Command           | Action                                   |
+| ----------------- | ---------------------------------------- |
+| `npm run dev`     | Start the local development server       |
+| `npm run build`   | Build the production site to `./dist/`   |
+| `npm run preview` | Preview the production build locally     |
+
+## Deployment
+
+The site is deployed on Vercel. Set `WEB3FORMS_ACCESS_KEY` and `RESEND_API` in the Vercel project's environment variables. Pushes to `master` trigger a production deployment.
+
+## Dependency Security
+
+The `overrides` field in `package.json` pins patched versions of transitive dependencies (`tar`, `postcss-selector-parser`, `path-to-regexp`) to resolve known vulnerabilities. Keep them in place until the parent packages release versions that include the fixes, and check with `npm audit` after updating dependencies.
+
 ## Credit
 
-This theme is based off of the example app [Taxonomy](https://tx.shadcn.com/) of shadcn.
+This site is based on the [astro-nomy](https://github.com/mickasmt/astro-nomy) template, which is in turn based on the example app [Taxonomy](https://tx.shadcn.com/) by shadcn.
 
 ## License
 
-Licensed under the [MIT license](https://github.com/mickasmt/astro-nomy/blob/main/LICENSE.md).
+Licensed under the [MIT license](LICENCE.md).
